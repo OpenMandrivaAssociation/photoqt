@@ -1,6 +1,6 @@
 Name:		photoqt
 Version:	5.4.1
-Release:	4
+Release:	5
 Summary:	Image viewer
 License:	GPLv3
 Group:		Graphics
