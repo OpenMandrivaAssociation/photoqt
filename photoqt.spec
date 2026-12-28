@@ -1,6 +1,6 @@
 Name:		photoqt
-Version:	5.4.1
-Release:	5
+Version:	5.5
+Release:	1
 Summary:	Image viewer
 License:	GPLv3
 Group:		Graphics
@@ -73,7 +73,7 @@ being good looking and highly configurable.
 %prep
 %autosetup -p1
 sed -i 's|Debug|Release|' CMakeLists.txt
-%cmake -DFREEIMAGE=OFF -DCHROMECAST=OFF -G Ninja
+%cmake -DWITH_CHROMECAST=OFF -DWITH_GRAPHICSMAGICK=ON -G Ninja
 
 %build
 %ninja_build -C build
