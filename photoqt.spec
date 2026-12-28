@@ -44,7 +44,6 @@ BuildRequires:	pkgconfig(libraw)
 BuildRequires:	pkgconfig(pugixml)
 BuildRequires:	pkgconfig(IL)
 BuildRequires:	pkgconfig(libarchive)
-BuildRequires:	pkgconfig(openslide)
 BuildRequires:  pkgconfig(yaml-cpp)
 BuildRequires:	pkgconfig(python)
 BuildRequires:	python3dist(pip)
@@ -74,7 +73,9 @@ being good looking and highly configurable.
 %prep
 %autosetup -p1
 sed -i 's|Debug|Release|' CMakeLists.txt
-%cmake -DWITH_CHROMECAST=OFF -DWITH_GRAPHICSMAGICK=ON -G Ninja
+# OpenSlide is packaged in extra, and this build only sees main.
+# The finder still uses OPENSLIDE_*_DIR when the library is missing.
+%cmake -DWITH_CHROMECAST=OFF -DWITH_GRAPHICSMAGICK=ON -DWITH_OPENSLIDE=OFF -G Ninja
 
 %build
 %ninja_build -C build
